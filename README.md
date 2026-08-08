@@ -62,6 +62,24 @@ bundle install
 bundle exec rspec
 ```
 
+### Updating the vendored fhirpath.js engine
+
+The JS engine at
+[lib/fhirpath_ruby/vendor/fhirpath.min.js](lib/fhirpath_ruby/vendor/fhirpath.min.js)
+(currently `fhirpath` [`5.1.1`](lib/fhirpath_ruby/vendor/VERSION)) is a custom
+esbuild bundle of the `fhirpath` npm package plus its R4 and R5 models,
+exposing `fhirpath`, `fhirpath_r4_model`, and `fhirpath_r5_model` globals for
+[`Engine`](lib/fhirpath_ruby/engine.rb). Requires Node.js/npm. To refresh it:
+
+```sh
+bundle exec rake vendor:update          # latest published version
+bundle exec rake vendor:update[5.1.1]   # a specific version
+```
+
+This also refreshes the third-party
+[LICENSE.md](lib/fhirpath_ruby/vendor/LICENSE.md). Run the test suite
+afterwards to confirm nothing regressed before committing the update.
+
 ## License
 
 The gem is available as open source under the terms of the
