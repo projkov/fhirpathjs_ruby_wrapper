@@ -1,0 +1,61 @@
+plugins:
+  - rubocop-rspec
+
+AllCops:
+  NewCops: enable
+  TargetRubyVersion: 3.0
+  SuggestExtensions: false
+  Exclude:
+    - 'lib/fhirpath_ruby/vendor/**/*'
+    - 'vendor/**/*'
+    - 'bin/**/*'
+
+Gemspec/RequireMFA:
+  Enabled: false
+
+Layout/LineLength:
+  Max: 120
+
+Metrics/BlockLength:
+  Exclude:
+    - 'spec/**/*'
+    - '*.gemspec'
+
+Metrics/MethodLength:
+  Max: 20
+
+Style/Documentation:
+  Enabled: false
+
+Style/StringLiterals:
+  EnforcedStyle: single_quotes
+
+RSpec/ExampleLength:
+  Max: 20
+
+RSpec/MultipleExpectations:
+  Max: 5
+
+RSpec/NestedGroups:
+  Max: 4
+
+# Dev deps live in the gemspec alongside runtime deps (Gemfile only points at `gemspec`).
+Gemspec/DevelopmentDependencies:
+  Enabled: false
+
+# compliance_spec.rb exercises the official FHIRPath spec suite rather than a single class.
+RSpec/DescribeClass:
+  Enabled: false
+
+RSpec/ContextWording:
+  Enabled: false
+
+# Mis-infers `fhir_path_ruby` from the FHIRPathRuby module name; actual dir is fhirpath_ruby.
+RSpec/SpecFilePathFormat:
+  Enabled: false
+
+# compliance_spec.rb dynamically generates `it` blocks from parsed XML; the closures over
+# per-iteration locals (expr, inputfile, should_fail, ...) are intentional, not leaky state.
+RSpec/LeakyLocalVariable:
+  Exclude:
+    - 'spec/fhirpath_ruby/compliance_spec.rb'
